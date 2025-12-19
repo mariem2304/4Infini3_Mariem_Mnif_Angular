@@ -1,0 +1,72 @@
+<div class="container mt-5">
+
+  <div class="form-card">
+
+    <h2 class="form-title">✨ Ajouter une suggestion</h2>
+    <p class="form-subtitle">Partagez votre idée avec la communauté</p>
+
+    <form [formGroup]="suggestionForm" (ngSubmit)="submit()">
+
+      <!-- TITRE -->
+      <div class="form-group">
+        <label>Titre</label>
+        <input type="text" formControlName="title" placeholder="Ex: Nouvelle idée innovante">
+
+        <small class="error"
+          *ngIf="suggestionForm.get('title')?.touched && suggestionForm.get('title')?.invalid">
+          ❌ Titre invalide (min 5 caractères, majuscule)
+        </small>
+      </div>
+
+      <!-- DESCRIPTION -->
+      <div class="form-group">
+        <label>Description</label>
+        <textarea rows="4"
+                  formControlName="description"
+                  placeholder="Décrivez votre suggestion..."></textarea>
+
+        <small class="error"
+          *ngIf="suggestionForm.get('description')?.touched && suggestionForm.get('description')?.invalid">
+          ❌ Minimum 30 caractères
+        </small>
+      </div>
+
+      <!-- CATEGORIE -->
+      <div class="form-group">
+        <label>Catégorie</label>
+        <select formControlName="category">
+          <option value="">-- Choisir une catégorie --</option>
+          <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+        </select>
+
+        <small class="error"
+          *ngIf="suggestionForm.get('category')?.touched && suggestionForm.get('category')?.invalid">
+          ❌ Catégorie obligatoire
+        </small>
+      </div>
+
+      <!-- DATE & STATUS -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" formControlName="date" readonly>
+        </div>
+
+        <div class="form-group">
+          <label>Status</label>
+          <input type="text" formControlName="status" readonly>
+        </div>
+      </div>
+
+      <!-- SUBMIT -->
+      <button type="submit"
+              class="btn-submit"
+              [disabled]="suggestionForm.invalid">
+        🚀 Envoyer la suggestion
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

@@ -1,0 +1,66 @@
+<div class="container mt-5">
+
+  <!-- HEADER -->
+  <div class="header mb-4">
+    <h2 class="title">✨ Liste des Suggestions</h2>
+    <button class="btn btn-gradient" routerLink="add">
+      ➕ Ajouter  suggestion
+    </button>
+  </div>
+
+  <!-- SEARCH BAR -->
+  <form [formGroup]="searchForm" class="search-box mb-4">
+    <input type="text"
+           placeholder="🔍 Rechercher par titre"
+           formControlName="title">
+
+    <input type="text"
+           placeholder="🏷️ Rechercher par catégorie"
+           formControlName="category">
+  </form>
+
+  <!-- CARDS -->
+  <div class="cards">
+    <div class="suggestion-card"
+         *ngFor="let s of filteredSuggestions()">
+
+      <div class="card-top">
+        <span class="category">{{ s.category }}</span>
+        <span class="date">{{ s.date | date:'dd MMM yyyy' }}</span>
+      </div>
+
+      <h4 class="card-title">{{ s.title }}</h4>
+      <p class="card-desc">{{ s.description }}</p>
+
+      <span class="status"
+            [ngClass]="{
+              'accepted': s.status === 'acceptee',
+              'refused': s.status === 'refusee',
+              'pending': s.status === 'en_attente'
+            }">
+        {{ s.status }}
+      </span>
+
+      <div *ngIf="s.status !== 'refusee'" class="card-actions">
+
+        <button class="like-btn" (click)="like(s)">
+          👍 {{ s.likes }}
+        </button>
+
+        <button class="fav-btn"
+                [class.active]="s.favorite"
+                (click)="toggleFavorite(s)">
+          ❤️
+        </button>
+
+        <button class="details-btn"
+                [routerLink]="['/suggestions', s.id]">
+          Details
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>

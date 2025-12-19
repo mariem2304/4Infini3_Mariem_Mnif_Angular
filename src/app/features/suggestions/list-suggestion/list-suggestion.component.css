@@ -1,0 +1,161 @@
+/* ===== GLOBAL ===== */
+body {
+  background: linear-gradient(135deg, #eef2ff, #fdf2f8);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== HEADER ===== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  font-weight: 800;
+  font-size: 2rem;
+  color: #4338ca;
+}
+
+/* ===== BUTTON ===== */
+.btn-gradient {
+  background: linear-gradient(135deg, #6366f1, #ec4899);
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: none;
+  font-weight: 600;
+}
+
+.btn-gradient:hover {
+  opacity: 0.9;
+}
+
+/* ===== SEARCH ===== */
+.search-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.search-box input {
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  outline: none;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+/* ===== CARDS ===== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.suggestion-card {
+  background: white;
+  padding: 22px;
+  border-radius: 22px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+.suggestion-card:hover {
+  transform: translateY(-8px);
+}
+
+/* ===== CARD CONTENT ===== */
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  margin-bottom: 8px;
+}
+
+.category {
+  background: #eef2ff;
+  color: #4338ca;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.date {
+  color: #6b7280;
+}
+
+.card-title {
+  font-weight: 700;
+  margin: 10px 0;
+  color: #111827;
+}
+
+.card-desc {
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+/* ===== STATUS ===== */
+.status {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin: 12px 0;
+}
+
+.accepted {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.refused {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* ===== ACTIONS ===== */
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.like-btn,
+.details-btn {
+  border: none;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.like-btn {
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+.details-btn {
+  background: #ecfeff;
+  color: #0e7490;
+}
+
+.fav-btn {
+  border: none;
+  background: #f3f4f6;
+  border-radius: 50%;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.fav-btn.active {
+  background: #fee2e2;
+}

@@ -1,0 +1,23 @@
+<div class="container mt-4" *ngIf="suggestion">
+
+  <h2 class="mb-3">Détails de la suggestion</h2>
+
+  <p><strong>Titre:</strong> {{ suggestion.title }}</p>
+  <p><strong>Catégorie:</strong> {{ suggestion.category }}</p>
+  <p><strong>Date:</strong> {{ suggestion.date | date:'dd MMM yyyy' }}</p>
+  <p><strong>Description:</strong> {{ suggestion.description }}</p>
+  <p><strong>Status:</strong> {{ suggestion.status }}</p>
+  <p><strong>Likes:</strong> {{ suggestion.likes }}</p>
+  <p><strong>Favori:</strong> {{ suggestion.favorite ? 'Oui' : 'Non' }}</p>
+
+  <button class="btn btn-secondary mt-3" (click)="goBack()">
+    🔙 Back to list
+  </button>
+  
+</div>
+
+<!-- Message si suggestion introuvable -->
+<div *ngIf="!suggestion" class="alert alert-warning mt-4">
+  Suggestion introuvable !
+</div>
+
